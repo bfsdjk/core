@@ -114,12 +114,6 @@ local function pullPayload()
     return nil, lastReason
 end
 
-if CFG.PAYLOAD_URL:find("<USER>", 1, true) or CFG.PAYLOAD_URL:find("<REPO>", 1, true) then
-    notify("加载器未配置：请先修改 CFG.PAYLOAD_URL", 8)
-    say("PAYLOAD_URL 还是占位符，先把 <USER>/<REPO> 换成你的 GitHub 用户名/仓库名再上传")
-    return
-end
-
 waitReady()
 keepAwake()
 
