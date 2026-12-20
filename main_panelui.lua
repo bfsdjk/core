@@ -1,8 +1,8 @@
 local CFG = {
-    PAYLOAD_URL = "https://raw.githubusercontent.com/bfsdjk/panelui/refs/heads/main/panelui.lua",
+    PAYLOAD_URL = "https://raw.githubusercontent.com/bfsdjk/core/refs/heads/main/panelui.lua",
     MIRRORS = {
-        "https://cdn.jsdelivr.net/gh/bfsdjk/panelui@main/panelui.lua",
-        "https://raw.githack.com/bfsdjk/panelui/main/panelui.lua",
+        "https://cdn.jsdelivr.net/gh/bfsdjk/core@main/panelui.lua",
+        "https://raw.githack.com/bfsdjk/core/main/panelui.lua",
     },
     NO_CACHE = true,
     WAIT_READY = true,
@@ -136,6 +136,11 @@ if not chunk then
 end
 
 local ok, runErr = pcall(chunk)
+if not ok and tostring(runErr):find("Unable to assign property Image", 1, true) then
+    -- WindUI 初始化偶发报错（Image ContentId）：隔一帧重跑一次本体
+    task.wait(0.4)
+    ok, runErr = pcall(chunk)
+end
 if not ok then
     notify("脚本运行出错: " .. tostring(runErr), 8)
     say("runtime error:", runErr)
