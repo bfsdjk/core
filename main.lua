@@ -1,7 +1,7 @@
 local CFG = {
     PAYLOAD_URL = "https://raw.githubusercontent.com/bfsdjk/core/refs/heads/main/core.lua",
     MIRRORS = {
-        "https://cdn.jsdelivr.net/ghbfsdjk/core@main/core.lua",
+        "https://cdn.jsdelivr.net/ghbfsdjk/core/main/core.lua",
         "https://raw.githack.com/bfsdjk/core/main/core.lua",
     },
     NO_CACHE = true,
