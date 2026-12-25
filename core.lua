@@ -1,3 +1,4 @@
+-- PanelUI protected build (Obscura VM)
 
 local _igl1xbypqp
 do

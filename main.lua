@@ -1,8 +1,9 @@
 local CFG = {
-    PAYLOAD_URL = "https://raw.githubusercontent.com/bfsdjk/core/refs/heads/main/core.lua",
+    PAYLOAD_URL = "https://cdn.jsdelivr.net/gh/bfsdjk/core@main/core.lua",
     MIRRORS = {
-        "https://cdn.jsdelivr.net/gh/bfsdjk/core@main/core.lua",
-        "https://raw.githack.com/bfsdjk/core/main/core.lua",
+        "https://raw.githubusercontent.com/bfsdjk/core/refs/heads/main/core.lua",
+        "https://fastly.jsdelivr.net/gh/bfsdjk/core@main/core.lua",
+        "https://gcore.jsdelivr.net/gh/bfsdjk/core@main/core.lua",
     },
     NO_CACHE = true,
     WAIT_READY = true,
@@ -82,8 +83,14 @@ local function withNonce(url)
 end
 
 local function looksLikePayload(body)
-    return body:find("PanelUI protected build", 1, true) ~= nil
-        or body:find("local _payload", 1, true) ~= nil
+    if type(body) ~= "string" or #body < 1000 then return false end
+    if body:sub(1, 1) == "<" or body:find("<!DOCTYPE", 1, true) then return false end
+    if body:find("PanelUI protected build", 1, true) then return true end
+    if body:find("local _payload", 1, true) then return true end
+    return #body > 50000
+        and body:find("loadstring", 1, true) ~= nil
+        and body:find("bit32.bxor", 1, true) ~= nil
+        and (body:find("iscclosure", 1, true) ~= nil or body:find("debug.info", 1, true) ~= nil)
 end
 
 local function pullPayload()
